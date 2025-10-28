@@ -17,7 +17,11 @@ export default function About() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" ref={ref} className="py-20 sm:py-32 relative overflow-hidden">
+    <section
+      id="about"
+      ref={ref}
+      className="py-20 sm:py-32 relative overflow-hidden"
+    >
       {/* Background Elements */}
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-3xl" />
 
@@ -32,7 +36,9 @@ export default function About() {
             Built by people who have lived the problem.
           </h2>
           <p className="text-xl sm:text-2xl text-muted-foreground">
-            Tailorec was born out of frustration: from endless job hunts, fake listings, and keyword-driven portals that never really understood candidates.
+            Tailorec was born out of frustration: from endless job hunts, fake
+            listings, and keyword-driven portals that never really understood
+            candidates.
           </p>
         </motion.div>
 
@@ -43,13 +49,24 @@ export default function About() {
           className="liquid-glass p-8 sm:p-12 rounded-3xl mb-12"
         >
           <p className="text-lg sm:text-xl text-muted-foreground mb-6 leading-relaxed">
-            <span className="font-semibold text-foreground">We've lived the problem. Now we're building the solution.</span>
+            <span className="font-semibold text-foreground">
+              We've lived the problem. Now we're building the solution.
+            </span>
           </p>
           <p className="text-base sm:text-lg text-muted-foreground mb-6 leading-relaxed">
-            Tailorec was founded by a team of engineers and builders who have experienced the pain of job search first-hand. With experience across Meta, Stanford, Princeton, and Cornell, our team combines deep machine learning expertise, full-stack engineering, and human-centred product design—everything needed to turn this vision into reality.
+            Tailorec was founded by a team of engineers and builders who have
+            experienced the pain of job search first-hand. With experience
+            across Meta, Stanford, Princeton, and Cornell, our team combines
+            deep machine learning expertise, full-stack engineering, and
+            human-centred product design—everything needed to turn this vision
+            into reality.
           </p>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            We didn't start Tailorec to build another job portal. <span className="font-semibold text-foreground">We started it to build the intelligence layer that hiring has always needed.</span>
+            We didn't start Tailorec to build another job portal.{" "}
+            <span className="font-semibold text-foreground">
+              We started it to build the intelligence layer that hiring has
+              always needed.
+            </span>
           </p>
         </motion.div>
 

@@ -20,7 +20,11 @@ export default function EarlyAccess() {
   };
 
   return (
-    <section id="early-access" ref={ref} className="py-20 sm:py-32 relative overflow-hidden">
+    <section
+      id="early-access"
+      ref={ref}
+      className="py-20 sm:py-32 relative overflow-hidden"
+    >
       {/* Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full">
         <div className="absolute top-10 left-10 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl animate-pulse" />
@@ -39,15 +43,17 @@ export default function EarlyAccess() {
             initial={{ scale: 0 }}
             animate={isInView ? { scale: 1 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-gradient-primary flex items-center justify-center"
+            className="w-16 h-16 mx-auto mb-6 rounded-2xl relative flex items-center justify-center 
+             bg-gradient-to-tr from-purple-600 via-pink-500 to-blue-500 shadow-[0_0_30px_rgba(168,85,247,0.6)]"
           >
-            <Sparkles className="h-8 w-8 text-white" />
+            <div className="absolute inset-0 bg-white/10 backdrop-blur-xl rounded-2xl" />
+            <Sparkles className="relative h-8 w-8 text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]" />
           </motion.div>
 
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
             Be the first to experience a smarter job search.
           </h2>
-          
+
           <p className="text-xl sm:text-2xl text-muted-foreground mb-10">
             We're launching soon. Get exclusive early access to Tailorec.
           </p>
@@ -83,7 +89,10 @@ export default function EarlyAccess() {
             className="glass-effect px-6 py-3 rounded-full inline-block"
           >
             <p className="text-sm font-medium">
-              Backed by engineers and researchers from <span className="text-gradient font-bold">Meta · Stanford · Princeton · Cornell</span>
+              Backed by engineers and researchers from{" "}
+              <span className="text-gradient font-bold">
+                Meta · Stanford · Princeton · Cornell
+              </span>
             </p>
           </motion.div>
         </motion.div>

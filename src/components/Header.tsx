@@ -36,12 +36,15 @@ export default function Header() {
 
   return (
     <>
+      {/* Header */}
       <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "glass-effect shadow-lg" : "bg-transparent"
+          isScrolled
+            ? "backdrop-blur-lg bg-white/0 dark:bg-neutral-900/0 shadow-lg border-b border-white/20 dark:border-neutral-800/30"
+            : "bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -103,7 +106,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-16 sm:top-20 left-0 right-0 z-40 lg:hidden glass-effect shadow-lg"
+            className="fixed top-16 sm:top-20 left-0 right-0 z-40 lg:hidden backdrop-blur-lg bg-white/70 dark:bg-neutral-900/70 shadow-lg border-b border-white/20 dark:border-neutral-800/30"
           >
             <nav className="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-4">
               {navItems.map((item) => (
@@ -131,7 +134,7 @@ export default function Header() {
         initial={{ y: 100 }}
         animate={{ y: isScrolled ? 0 : 100 }}
         transition={{ duration: 0.3 }}
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 p-4 glass-effect"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 p-4 backdrop-blur-lg bg-white/70 dark:bg-neutral-900/70 shadow-lg border-t border-white/20 dark:border-neutral-800/30"
       >
         <Button
           onClick={() => scrollToSection("#early-access")}
