@@ -7,6 +7,28 @@ import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
+const headline = "Find Jobs That Fit.\nNot Just Jobs That Exist.";
+
+const container = {
+  hidden: { opacity: 0 },
+  visible: (i = 1) => ({
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1, // delay between each word
+      delayChildren: 0.2 * i,
+    },
+  }),
+};
+
+const child = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+};
+
 export default function Hero() {
   const [email, setEmail] = useState("");
 
@@ -45,14 +67,31 @@ export default function Hero() {
 
         {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 leading-tight lg:!text-5xl !border-0 !shadow-none"
+          variants={container}
+          initial="hidden"
+          animate="visible"
+          className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 leading-tight text-center lg:!text-5xl"
         >
-          Find Jobs That Fit.
-          <br />
-          Not Just Jobs That Exist.
+          {headline.split("\n").map((line, i) => (
+            <span
+              key={i}
+              className={`block overflow-hidden ${
+                i === 1
+                  ? "bg-gradient-to-r from-[#667eea] to-[#764ba2] bg-clip-text text-transparent"
+                  : "text-foreground"
+              }`}
+            >
+              {line.split(" ").map((word, j) => (
+                <motion.span
+                  key={j}
+                  variants={child}
+                  className="inline-block mr-2"
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </span>
+          ))}
         </motion.h1>
 
         {/* Subtext */}
