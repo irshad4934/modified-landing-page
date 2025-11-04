@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Send, Linkedin, Twitter, Heart } from "lucide-react";
+import { Send, Linkedin, Heart } from "lucide-react";
 
 export default function Footer() {
   const [formData, setFormData] = useState({
@@ -35,25 +35,25 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contact" ref={ref} className="py-20 sm:py-32 relative overflow-hidden border-t border-border/50">
+    <footer id="contact" ref={ref} className="py-20 sm:py-24 md:py-28 relative overflow-hidden border-t border-[var(--color-border)]">
       {/* Background Elements */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
+      <div className="absolute top-0 left-0 w-96 h-96 bg-[rgba(60,145,230,0.04)] rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[rgba(76,183,165,0.04)] rounded-full blur-3xl" />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-[1100px] mx-auto px-6 sm:px-10 relative">
         {/* Contact Form */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-8 sm:mb-10 md:mb-12"
         >
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-center">Get in Touch</h2>
-          <p className="text-lg text-muted-foreground text-center mb-10">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-center text-[var(--color-text)] px-2">Get in Touch</h2>
+          <p className="text-base sm:text-lg text-[var(--color-muted)] text-center mb-8 sm:mb-10 px-4" style={{ lineHeight: '1.65' }}>
             Have a question, partnership idea, or just want to say hello? We'd love to hear from you.
           </p>
 
-          <form onSubmit={handleSubmit} className="liquid-glass p-8 rounded-2xl space-y-6">
+          <form onSubmit={handleSubmit} className="liquid-glass p-6 sm:p-8 rounded-xl sm:rounded-2xl space-y-4 sm:space-y-6" style={{ borderRadius: '16px' }}>
             <div>
               <Label htmlFor="name" className="text-sm font-medium mb-2 block">
                 Full Name
@@ -65,7 +65,8 @@ export default function Footer() {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="bg-white/50 border-white/20 focus:border-primary"
+                className="bg-[var(--color-surface)] border-[var(--color-border)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[rgba(60,145,230,0.35)] rounded-xl min-h-[44px]"
+                style={{ borderRadius: '12px', fontSize: '16px', padding: '12px 16px' }}
                 placeholder="John Doe"
               />
             </div>
@@ -81,7 +82,8 @@ export default function Footer() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="bg-white/50 border-white/20 focus:border-primary"
+                className="bg-[var(--color-surface)] border-[var(--color-border)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[rgba(60,145,230,0.35)] rounded-xl min-h-[44px]"
+                style={{ borderRadius: '12px', fontSize: '16px', padding: '12px 16px' }}
                 placeholder="john@example.com"
               />
             </div>
@@ -96,17 +98,19 @@ export default function Footer() {
                 value={formData.message}
                 onChange={handleChange}
                 required
-                className="bg-white/50 border-white/20 focus:border-primary min-h-[120px]"
+                className="bg-[var(--color-surface)] border-[var(--color-border)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[rgba(60,145,230,0.35)] rounded-xl min-h-[120px]"
+                style={{ borderRadius: '12px', fontSize: '16px', padding: '12px 16px' }}
                 placeholder="Tell us what's on your mind..."
               />
             </div>
 
             <Button
               type="submit"
-              className="gradient-primary text-white hover:opacity-90 transition-opacity group w-full"
+              className="bg-[var(--color-primary)] text-white hover:bg-[#2E7FCD] transition-colors duration-200 group w-full min-h-[44px] focus-visible:ring-2 focus-visible:ring-[rgba(60,145,230,0.4)] rounded-xl"
+              style={{ borderRadius: '12px' }}
             >
               Send Message
-              <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
             </Button>
           </form>
         </motion.div>
@@ -116,7 +120,7 @@ export default function Footer() {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="border-t border-border/50 pt-12"
+          className="border-t border-[var(--color-border)] pt-12"
         >
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             {/* Logo & Tagline */}
@@ -128,8 +132,8 @@ export default function Footer() {
                 height={40}
                 className="h-8 w-auto mb-3 mx-auto md:mx-0"
               />
-              <p className="text-sm text-muted-foreground italic">
-                Find jobs that fit, not just jobs that exist.
+              <p className="text-sm text-[var(--color-muted)]">
+                Find Jobs That Fit. Not Just Jobs That Exist.
               </p>
             </div>
 
@@ -137,7 +141,7 @@ export default function Footer() {
             <div className="text-center md:text-right">
               <a
                 href="mailto:tailorecai@gmail.com"
-                className="text-sm text-muted-foreground hover:text-primary transition-colors mb-3 block"
+                className="text-sm text-[var(--color-muted)] hover:text-[var(--color-primary)] transition-colors duration-200 mb-3 block"
               >
                 tailorecai@gmail.com
               </a>
@@ -146,28 +150,33 @@ export default function Footer() {
                   href="https://linkedin.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition-transform"
+                  className="w-12 h-12 sm:w-10 sm:h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition-transform duration-200 min-h-[44px] min-w-[44px]"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin className="h-5 w-5" />
+                  <Linkedin className="h-5 w-5 sm:h-5 sm:w-5 text-[var(--color-text)]" />
                 </a>
                 <a
-                  href="https://twitter.com"
+                  href="https://x.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition-transform"
-                  aria-label="Twitter"
+                  className="w-12 h-12 sm:w-10 sm:h-10 rounded-full glass-effect flex items-center justify-center hover:scale-110 transition-transform duration-200 min-h-[44px] min-w-[44px]"
+                  aria-label="X (formerly Twitter)"
                 >
-                  <Twitter className="h-5 w-5" />
+                  <svg className="h-5 w-5 sm:h-5 sm:w-5 text-[var(--color-text)]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
                 </a>
               </div>
             </div>
           </div>
 
           {/* Copyright */}
-          <div className="mt-12 text-center text-sm text-muted-foreground">
-            <p className="flex items-center justify-center gap-2">
-              © 2025 Tailorec. All Rights Reserved. Made with <Heart className="h-4 w-4 text-red-500 fill-current" /> in India.
+          <div className="mt-8 sm:mt-10 md:mt-12 pb-20 sm:pb-24 md:pb-0 text-center text-sm text-[var(--color-muted)]">
+            <p>
+              © 2025 Tailorec. All Rights Reserved.
+            </p>
+            <p className="flex items-center justify-center gap-2 mt-1">
+              Made with <Heart className="h-4 w-4 text-[var(--color-error)] fill-current" /> in India.
             </p>
           </div>
         </motion.div>

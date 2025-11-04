@@ -7,6 +7,11 @@ import Script from "next/script";
 export const metadata: Metadata = {
   title: "Tailorec - Find Jobs That Fit. Not Just Jobs That Exist.",
   description: "Tailored job matches, powered by AI. Tailorec is your AI-powered career companion that understands your skills, experience, and goals—not just your job title.",
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
+  },
 };
 
 export default function RootLayout({

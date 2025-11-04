@@ -23,62 +23,65 @@ export default function EarlyAccess() {
     <section
       id="early-access"
       ref={ref}
-      className="py-20 sm:py-32 relative overflow-hidden"
+      className="py-20 sm:py-24 md:py-28 relative overflow-hidden border-t border-[var(--color-border)]"
+      style={{ borderTopColor: 'var(--color-border)', borderTopOpacity: 0.5 }}
     >
       {/* Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full">
-        <div className="absolute top-10 left-10 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-pink-500/10 rounded-full blur-3xl animate-pulse delay-500" />
+        <div className="absolute top-10 left-10 w-72 h-72 bg-[rgba(60,145,230,0.04)] rounded-full blur-3xl" />
+        <div className="absolute bottom-10 right-10 w-96 h-96 bg-[rgba(76,183,165,0.04)] rounded-full blur-3xl" />
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-[1100px] mx-auto px-6 sm:px-10 relative">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="liquid-glass p-8 sm:p-16 rounded-3xl text-center"
+          className="liquid-glass p-8 sm:p-10 md:p-16 rounded-2xl text-center"
+          style={{ borderRadius: '20px', border: '1px solid var(--color-border)' }}
         >
           <motion.div
             initial={{ scale: 0 }}
             animate={isInView ? { scale: 1 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="w-16 h-16 mx-auto mb-6 rounded-2xl relative flex items-center justify-center 
-             bg-gradient-to-tr from-purple-600 via-pink-500 to-blue-500 shadow-[0_0_30px_rgba(168,85,247,0.6)]"
+            className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 rounded-xl sm:rounded-2xl relative flex items-center justify-center"
+            style={{ background: 'rgba(60, 145, 230, 0.12)' }}
           >
-            <div className="absolute inset-0 bg-white/10 backdrop-blur-xl rounded-2xl" />
-            <Sparkles className="relative h-8 w-8 text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]" />
+            <Sparkles className="relative h-6 w-6 sm:h-8 sm:w-8 text-[var(--color-primary)]" />
           </motion.div>
 
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-[var(--color-text)] px-2">
             Be the first to experience a smarter job search.
           </h2>
 
-          <p className="text-xl sm:text-2xl text-muted-foreground mb-10">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-[var(--color-muted)] mb-6 sm:mb-8 px-4" style={{ lineHeight: '1.65' }}>
             We're launching soon. Get exclusive early access to Tailorec.
           </p>
 
-          <form onSubmit={handleSubmit} className="max-w-md mx-auto mb-8">
-            <div className="flex flex-col sm:flex-row gap-3 liquid-glass p-2 rounded-xl">
+          <form onSubmit={handleSubmit} className="max-w-md mx-auto mb-6 sm:mb-8 px-4">
+            <div className="flex flex-col sm:flex-row gap-3 liquid-glass p-2 rounded-xl" style={{ borderRadius: '12px' }}>
               <Input
                 type="email"
                 placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="flex-1 bg-white/50 border-white/20 focus:border-primary"
+                className="flex-1 bg-[var(--color-surface)] border-[var(--color-border)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[rgba(60,145,230,0.35)] rounded-xl min-h-[44px]"
+                style={{ borderRadius: '12px', fontSize: '16px', padding: '12px 16px' }}
               />
               <Button
                 type="submit"
-                className="gradient-primary text-white hover:opacity-90 transition-opacity group"
+                variant="gradient"
+                className="group focus-visible:ring-2 focus-visible:ring-[rgba(60,145,230,0.4)] rounded-xl min-h-[44px] px-6"
+                style={{ borderRadius: '12px' }}
               >
                 Get Early Access
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
               </Button>
             </div>
           </form>
 
-          <p className="text-sm text-muted-foreground mb-8">
+          <p className="text-xs sm:text-sm text-[var(--color-muted)] mb-6 sm:mb-8 px-4">
             No spam. No empty promises. Just early access to something real.
           </p>
 
@@ -86,9 +89,10 @@ export default function EarlyAccess() {
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="glass-effect px-6 py-3 rounded-full inline-block"
+            className="glass-effect px-4 sm:px-6 py-2 sm:py-3 rounded-full inline-block mx-4"
+            style={{ borderRadius: '9999px' }}
           >
-            <p className="text-sm font-medium">
+            <p className="text-xs sm:text-sm font-medium text-[var(--color-text)]">
               Backed by engineers and researchers from{" "}
               <span className="text-gradient font-bold">
                 Meta · Stanford · Princeton · Cornell

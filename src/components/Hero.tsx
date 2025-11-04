@@ -39,28 +39,27 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 !shadow-none !rounded-none !border-transparent !border-0 !shadow-none">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 sm:pt-24 pb-12 sm:pb-16 md:pb-20 hero-gradient">
       {/* Animated Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-pink-500/10 rounded-full blur-3xl animate-pulse delay-500" />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-[rgba(60,145,230,0.04)] rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-[rgba(76,183,165,0.04)] rounded-full blur-3xl" />
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center !shadow-[0_2px_4px_0_rgba(0,0,0,0.15)] !shadow-none">
+      <div className="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-10 text-center">
         {/* Logo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-8 sm:mb-2"
+          className="mb-8 sm:mb-12 md:mb-16"
         >
           <Image
             src="/assets/big_logo.webp"
             alt="Tailorec"
             width={500}
             height={120}
-            className="max-w-md !w-[512px] !h-full sm:!max-w-lg !text-xl !block !opacity-100 !bg-transparent !mx-[151px] !text-center !text-black"
+            className="w-full max-w-[280px] sm:max-w-[400px] md:max-w-[500px] h-auto mx-auto"
             priority
           />
         </motion.div>
@@ -70,15 +69,16 @@ export default function Hero() {
           variants={container}
           initial="hidden"
           animate="visible"
-          className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 leading-tight text-center lg:!text-5xl"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 leading-tight text-center px-2"
+          style={{ lineHeight: '1.2' }}
         >
           {headline.split("\n").map((line, i) => (
             <span
               key={i}
               className={`block overflow-hidden ${
                 i === 1
-                  ? "bg-gradient-to-r from-[#667eea] to-[#764ba2] bg-clip-text text-transparent"
-                  : "text-foreground"
+                  ? "text-gradient"
+                  : "text-[var(--color-text)]"
               }`}
             >
               {line.split(" ").map((word, j) => (
@@ -99,16 +99,18 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-4 max-w-3xl mx-auto !whitespace-pre-line"
+          className="text-base sm:text-lg md:text-xl lg:text-2xl text-[var(--color-muted)] mb-4 max-w-3xl mx-auto px-4"
+          style={{ lineHeight: '1.65' }}
         >
-          Tailored job matches, powered by AI. 
+          Tailored job matches, powered by AI.
         </motion.p>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-base sm:text-lg text-muted-foreground mb-10 sm:mb-12 max-w-2xl mx-auto !whitespace-pre-line"
+          className="text-sm sm:text-base md:text-lg text-[var(--color-muted)] mb-8 sm:mb-10 md:mb-12 max-w-2xl mx-auto px-4"
+          style={{ lineHeight: '1.65' }}
         >
           Tailorec is your AI-powered career companion that understands your
           skills, experience, and goals, not just your job title.
@@ -120,7 +122,8 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
           onSubmit={handleSubmit}
-          className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto liquid-glass p-2 rounded-xl"
+          className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto liquid-glass p-2 rounded-2xl px-4"
+          style={{ borderRadius: '12px' }}
         >
           <Input
             type="email"
@@ -128,15 +131,17 @@ export default function Hero() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="flex-1 bg-white/50 border-white/20 focus:border-primary"
+            className="flex-1 bg-[var(--color-surface)] border-[var(--color-border)] focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[rgba(60,145,230,0.35)] rounded-xl min-h-[44px] transition-all duration-180"
+            style={{ borderRadius: '12px', fontSize: '16px', padding: '12px 16px' }}
           />
 
           <Button
             type="submit"
-            className="gradient-primary text-white hover:opacity-90 transition-opacity group"
+            variant="gradient"
+            className="group focus-visible:ring-2 focus-visible:ring-[rgba(60,145,230,0.4)] rounded-full min-h-[44px] px-6 py-3"
           >
             Get Early Access
-            <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Button>
         </motion.form>
 
@@ -147,11 +152,11 @@ export default function Hero() {
           transition={{ duration: 1, delay: 1 }}
           className="mt-16 sm:mt-20"
         >
-          <div className="w-6 h-10 border-2 border-foreground/20 rounded-full mx-auto flex items-start justify-center p-2">
+          <div className="w-6 h-10 border-2 border-[var(--color-border)] rounded-full mx-auto flex items-start justify-center p-2">
             <motion.div
               animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-1.5 h-1.5 bg-foreground/40 rounded-full"
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+              className="w-1.5 h-1.5 bg-[var(--color-muted)] rounded-full"
             />
           </div>
         </motion.div>

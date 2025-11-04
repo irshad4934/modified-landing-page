@@ -85,14 +85,14 @@ export function Typewriter({
     return () => clearTimeout(timer);
   }, [cycle, text, letterDelay, eraseDelay, fadeOutDuration, loop]);
 
-  return (
-    <motion.span
-      key={cycle}
-      className={`inline-block text-black ${className}`}
-      initial="initial"
-      animate="animate"
-      exit="exit"
-    >
+      return (
+        <motion.span
+          key={cycle}
+          className={`inline-block text-[var(--color-text)] ${className}`}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+        >
       {text.split("").map((char, i) => (
         <motion.span
           key={i}
@@ -111,7 +111,7 @@ export function Typewriter({
               times: [0, 0.1, 1],
               duration: letterDelay,
             }}
-            className="absolute right-0 top-0 bottom-0 w-0.5 bg-black"
+            className="absolute right-0 top-0 bottom-0 w-0.5 bg-[var(--color-primary)]"
           />
         </motion.span>
       ))}
@@ -136,56 +136,85 @@ export default function Problem() {
     <section
       id="problem"
       ref={ref}
-      className="py-20 sm:py-32 relative overflow-hidden"
+      className="py-20 sm:py-24 md:py-28 relative overflow-hidden"
+      style={{
+        transform: 'scale(0.85)',
+        transformOrigin: 'top center',
+        background: 'rgba(60, 145, 230, 0.035)',
+      }}
     >
-      {/* Background glow */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
+      {/* Background Elements */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[rgba(60,145,230,0.04)] rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[rgba(76,183,165,0.04)] rounded-full blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-[1200px] mx-auto px-6 sm:px-10 relative">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-10 md:mb-12 px-2"
         >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-[var(--color-text)]">
             Job search is broken.
           </h2>
-          <p className="text-xl sm:text-2xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-[var(--color-muted)] max-w-3xl mx-auto px-4" style={{ lineHeight: '1.65' }}>
             Endless scrolling. Irrelevant results. Fake openings. Frustration
             should not be part of finding a job.
           </p>
         </motion.div>
 
-        {/* Problem Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Problem Grid - Liquid Design Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
           {problems.map((problem, index) => (
             <motion.div
               key={problem.title}
-              initial={{ opacity: 0, scale: 0.8, y: 40 }}
+              initial={{ opacity: 0, scale: 0.9, y: 40 }}
               animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
               transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-                ease: "easeOut",
+                duration: 0.6,
+                delay: index * 0.08,
+                ease: [0.16, 1, 0.3, 1],
               }}
-              whileHover={{ scale: 1.05 }}
-              className="liquid-glass p-8 rounded-3xl transition-all duration-300 group shadow-md hover:shadow-xl text-center"
+              whileHover={{ 
+                y: -8,
+                scale: 1.02,
+                transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
+              }}
+              className="relative group text-center h-full flex flex-col"
             >
-              {/* Icon */}
+              {/* Glassmorphic Card - Matching Site Style */}
               <div
-                className={`mx-auto mb-6 w-20 h-20 rounded-2xl bg-gradient-to-br ${problem.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}
+                className="relative p-6 rounded-2xl overflow-hidden liquid-glass h-full flex flex-col card-hover"
+                style={{
+                  borderRadius: '16px',
+                  boxShadow: 'var(--shadow-soft)',
+                  border: '1px solid var(--color-border)',
+                }}
               >
-                <problem.icon className="h-10 w-10 text-white drop-shadow-md" />
-              </div>
+                {/* Content */}
+                <div className="relative z-10 flex flex-col flex-grow">
+                  {/* Icon */}
+                  <div
+                    className="mx-auto mb-4 sm:mb-6 w-12 h-12 rounded-full flex items-center justify-center transition-transform duration-180 relative"
+                    style={{ 
+                      background: 'rgba(60, 145, 230, 0.12)',
+                      width: '48px',
+                      height: '48px',
+                    }}
+                  >
+                    <problem.icon className="h-6 w-6 text-[var(--color-primary)] relative z-10" />
+                  </div>
 
-              {/* Text */}
-              <h3 className="text-2xl font-semibold mb-3">{problem.title}</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                {problem.description}
-              </p>
+                  {/* Text */}
+                  <h3 className="text-xl sm:text-2xl font-semibold mb-2 sm:mb-3 text-[var(--color-text)] relative z-10 px-2">
+                    {problem.title}
+                  </h3>
+                  <p className="text-[var(--color-muted)] text-base sm:text-lg relative z-10 px-2 flex-grow" style={{ lineHeight: '1.65' }}>
+                    {problem.description}
+                  </p>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
@@ -195,14 +224,14 @@ export default function Problem() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 2, delay: 1 }}
-          className="text-center text-xl sm:text-2xl font-semibold mt-20"
+          className="text-center text-lg sm:text-xl md:text-2xl font-semibold mt-8 sm:mt-10 md:mt-12 text-[var(--color-text)] px-4"
         >
           <Typewriter
             text="It's not you. It's the system. Tailorec is here to fix it."
             letterDelay={0.06}
             eraseDelay={1.0}
             fadeOutDuration={0.25}
-            className="" // you can add additional styling
+            className=""
           />
         </motion.div>
       </div>
