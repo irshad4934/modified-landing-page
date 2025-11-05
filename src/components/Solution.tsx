@@ -61,7 +61,7 @@ export default function Solution() {
     <section
       id="solution"
       ref={ref}
-      className="py-20 sm:py-24 md:py-28 relative overflow-hidden border-t border-[var(--color-border)]"
+      className="py-20 sm:py-24 md:py-28 relative overflow-hidden border-t border-[var(--color-border)] section-glass-bg"
       style={{
         transform: 'scale(0.85)',
         transformOrigin: 'top center',
@@ -103,31 +103,30 @@ export default function Solution() {
                 delay: index * 0.1,
                 ease: "easeOut",
               }}
-              whileHover={{ y: -3 }}
-              className="liquid-glass p-6 rounded-2xl transition-all duration-180 group text-center h-full flex flex-col card-hover"
-              style={{ 
-                borderRadius: '16px',
-                boxShadow: 'var(--shadow-soft)',
-                border: '1px solid var(--color-border)',
-              }}
+              className="relative group text-center h-full flex flex-col halo-before"
             >
-              {/* Icon */}
+              {/* Glassmorphic Card - Liquid Glass Style */}
               <div
-                className="mx-auto mb-4 sm:mb-6 w-12 h-12 rounded-full flex items-center justify-center transition-transform duration-180 relative"
-                style={{ 
-                  background: 'rgba(60, 145, 230, 0.12)',
-                  width: '48px',
-                  height: '48px',
-                }}
+                className="glass-card p-6 sm:p-7 md:p-8 h-full flex flex-col"
               >
-                <feature.icon className="h-6 w-6 text-[var(--color-primary)] relative z-10" />
-              </div>
+                {/* Icon - Larger size with glass styling */}
+                <div
+                  className="glass-icon mx-auto mb-4 sm:mb-6 flex items-center justify-center transition-transform duration-180 relative w-14 h-14 md:w-16 md:h-16 lg:w-[72px] lg:h-[72px]"
+                >
+                  <feature.icon 
+                    className="relative z-10 w-8 h-8 md:w-9 md:h-9 lg:w-10 lg:h-10" 
+                    style={{
+                      strokeWidth: '2.5',
+                    }}
+                  />
+                </div>
 
-              {/* Text */}
-              <h3 className="text-xl sm:text-2xl font-semibold mb-2 sm:mb-3 text-[var(--color-text)] px-2">{feature.title}</h3>
-              <p className="text-[var(--color-muted)] text-base sm:text-lg px-2 flex-grow" style={{ lineHeight: '1.65' }}>
-                {feature.description}
-              </p>
+                {/* Text */}
+                <h3 className="text-xl sm:text-2xl font-semibold mb-2 sm:mb-3 text-[var(--color-text)] relative z-10 px-2">{feature.title}</h3>
+                <p className="text-[var(--color-muted)] text-base sm:text-lg relative z-10 px-2 flex-grow" style={{ lineHeight: '1.65' }}>
+                  {feature.description}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>

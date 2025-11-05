@@ -39,14 +39,14 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 sm:pt-24 pb-12 sm:pb-16 md:pb-20 hero-gradient">
-      {/* Animated Background */}
-      <div className="absolute inset-0 -z-10">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 sm:pt-24 pb-12 sm:pb-16 md:pb-20">
+      {/* Full-bleed gradient background */}
+      <div className="absolute inset-0 w-full hero-gradient">
         <div className="absolute top-20 left-10 w-72 h-72 bg-[rgba(60,145,230,0.04)] rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-[rgba(76,183,165,0.04)] rounded-full blur-3xl" />
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-10 text-center">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-10 lg:px-10 text-center w-full">
         {/* Logo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}

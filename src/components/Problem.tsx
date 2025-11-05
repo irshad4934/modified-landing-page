@@ -136,11 +136,10 @@ export default function Problem() {
     <section
       id="problem"
       ref={ref}
-      className="py-20 sm:py-24 md:py-28 relative overflow-hidden"
+      className="py-20 sm:py-24 md:py-28 relative overflow-hidden section-glass-bg"
       style={{
         transform: 'scale(0.85)',
         transformOrigin: 'top center',
-        background: 'rgba(60, 145, 230, 0.035)',
       }}
     >
       {/* Background Elements */}
@@ -176,34 +175,24 @@ export default function Problem() {
                 delay: index * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              whileHover={{ 
-                y: -8,
-                scale: 1.02,
-                transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
-              }}
-              className="relative group text-center h-full flex flex-col"
+              className="relative group text-center h-full flex flex-col halo-before"
             >
-              {/* Glassmorphic Card - Matching Site Style */}
+              {/* Glassmorphic Card - Liquid Glass Style */}
               <div
-                className="relative p-6 rounded-2xl overflow-hidden liquid-glass h-full flex flex-col card-hover"
-                style={{
-                  borderRadius: '16px',
-                  boxShadow: 'var(--shadow-soft)',
-                  border: '1px solid var(--color-border)',
-                }}
+                className="glass-card p-6 sm:p-7 md:p-8 h-full flex flex-col"
               >
                 {/* Content */}
                 <div className="relative z-10 flex flex-col flex-grow">
-                  {/* Icon */}
+                  {/* Icon - Larger size with glass styling */}
                   <div
-                    className="mx-auto mb-4 sm:mb-6 w-12 h-12 rounded-full flex items-center justify-center transition-transform duration-180 relative"
-                    style={{ 
-                      background: 'rgba(60, 145, 230, 0.12)',
-                      width: '48px',
-                      height: '48px',
-                    }}
+                    className="glass-icon mx-auto mb-4 sm:mb-6 flex items-center justify-center transition-transform duration-180 relative w-14 h-14 md:w-16 md:h-16 lg:w-[72px] lg:h-[72px]"
                   >
-                    <problem.icon className="h-6 w-6 text-[var(--color-primary)] relative z-10" />
+                    <problem.icon 
+                      className="relative z-10 w-8 h-8 md:w-9 md:h-9 lg:w-10 lg:h-10" 
+                      style={{
+                        strokeWidth: '2.5',
+                      }}
+                    />
                   </div>
 
                   {/* Text */}
